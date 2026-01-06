@@ -1,0 +1,46 @@
+# =============================================================================
+# RAG-Lite Configuration
+# =============================================================================
+# This file configures all local services for the RAG pipeline.
+# Swap out values here to change LLM providers, embedding models, or vector DBs.
+
+# -----------------------------------------------------------------------------
+# LLM Configuration (LM Studio / Ollama / any OpenAI-compatible local server)
+# -----------------------------------------------------------------------------
+llm:
+  base_url: "http://localhost:1234/v1"  # LM Studio default
+  model: "deepseek-r1:latest"           # Model loaded in LM Studio
+  api_key: "lm-studio"                  # LM Studio ignores this but requires it
+
+# -----------------------------------------------------------------------------
+# Embedding Configuration
+# -----------------------------------------------------------------------------
+embedding:
+  base_url: "http://localhost:1234/v1"  # Same server or separate embedding server
+  model: "mxbai-embed-large"            # Local embedding model
+  dimension: 1024                       # Vector dimension (must match your model)
+
+# -----------------------------------------------------------------------------
+# Reranker Configuration
+# -----------------------------------------------------------------------------
+reranker:
+  model: "BAAI/bge-reranker-large"      # HuggingFace model, runs locally via transformers
+  enabled: true                         # Set false to skip reranking
+
+# -----------------------------------------------------------------------------
+# Vector Database Configuration
+# -----------------------------------------------------------------------------
+vector_db:
+  type: "faiss"                         # Options: faiss, chroma, qdrant, milvus
+  path: "./data/vectors"                # Local path for FAISS index
+  index_name: "cis-embeddings"
+  # For other vector DBs, add connection details:
+  # host: "localhost"
+  # port: 6333
+
+# -----------------------------------------------------------------------------
+# Document Storage
+# -----------------------------------------------------------------------------
+documents:
+  chunks_path: "./data/chunks"          # Local directory for chunk JSON files
+  corpus_path: "./data/corpus"          # Source PDFs/documents
